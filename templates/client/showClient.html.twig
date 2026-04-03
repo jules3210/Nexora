@@ -1,0 +1,146 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<div class="fiche-client">
+    <div class="fiche-header">
+        <div class="fiche-header-left">
+            <div class="fiche-avatar">
+                {{ client.firstname|first|upper }}{{ client.lastname|first|upper }}
+            </div>
+            <div class="fiche-header-info">
+                <h1 class="fiche-name">{{ client.firstname }} {{ client.lastname }}</h1>
+                <div class="fiche-header-meta">
+                    <span class="fiche-entreprise">{{ client.entreprise }}</span>
+                    <span class="etat-badge etat-{{ client.etat.etat|lower|replace({' ': '-'}) }}">
+                        {{ client.etat.etat }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        {% if app.user.id == client.user.id %}
+        <div class="fiche-header-actions">
+            <a href="{{ path("client_edit", {'id' : client.id}) }}" class="btn-modifier">Modifier</a>
+        </div>
+        {% endif %}
+    </div>
+    <div class="fiche-grid">
+        <div class="fiche-col-left">
+            <div class="card fiche-card">
+                <div class="fiche-card-avatar">
+                    {{ client.firstname|first|upper }}{{ client.lastname|first|upper }}
+                </div>
+                <p class="fiche-card-name">{{ client.firstname }} {{ client.lastname }}</p>
+                <p class="fiche-card-company">{{ client.entreprise }}</p>
+                <div class="fiche-card-divider"></div>
+                <ul class="fiche-contact-list">
+                    <li class="fiche-contact-item">
+                        <span class="fiche-contact-icon"></span>
+                        <span>Chargé(e) de marketing</span>
+                    </li>
+                    <li class="fiche-contact-item">
+                        <span class="fiche-contact-icon"></span>
+                        <a href="mailto:{{ client.email }}" class="fiche-link">{{ client.email }}</a>
+                    </li>
+                    {% if client.phoneNumber %}
+                    <li class="fiche-contact-item">
+                        <span class="fiche-contact-icon"></span>
+                        <span>{{ client.phoneNumber }}</span>
+                    </li>
+                    {% endif %}
+                </ul>
+                {% if app.user.id == client.user.id %}
+                <button class="btn-note">Ajouter une note</button>
+                {% endif %}
+            </div>
+            <div class="card fiche-card fiche-entreprise-card">
+                <h3 class="fiche-section-title">Entreprise</h3>
+                <div class="fiche-entreprise-row">
+                    <span class="fiche-entreprise-name">{{ client.entreprise }}</span>
+                </div>
+                <p class="fiche-entreprise-site">
+                    <a href="https://www.entreprise.fr" target="_blank" class="fiche-link">www.entreprise.fr</a>
+                </p>
+                <p class="fiche-entreprise-adresse">120 rue du commerce, 75001 Paris, France</p>
+            </div>
+        </div>
+        <div class="fiche-col-center">
+            <div class="card fiche-card fiche-infos-card">
+                <h3 class="fiche-section-title">Informations</h3>
+                <table class="fiche-info-table">
+                    <tr>
+                        <td class="fiche-info-label">Rôle</td>
+                        <td class="fiche-info-value">Chargé(e) de marketing</td>
+                    </tr>
+                    <tr>
+                        <td class="fiche-info-label">Email</td>
+                        <td class="fiche-info-value">
+                            <a href="mailto:{{ client.email }}" class="fiche-link">{{ client.email }}</a>
+                        </td>
+                    </tr>
+                    {% if client.phoneNumber %}
+                    <tr>
+                        <td class="fiche-info-label">Tél</td>
+                        <td class="fiche-info-value">{{ client.phoneNumber }}</td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                        <td class="fiche-info-label">Statut</td>
+                        <td class="fiche-info-value">
+                            <span class="etat-badge etat-{{ client.etat.etat|lower|replace({' ': '-'}) }}">
+                                {{ client.etat.etat }}
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="card fiche-card fiche-infos-card">
+                <h3 class="fiche-section-title">Entreprise</h3>
+                <table class="fiche-info-table">
+                    <tr>
+                        <td class="fiche-info-label">Nom</td>
+                        <td class="fiche-info-value">{{ client.entreprise }}</td>
+                    </tr>
+                    <tr>
+                        <td class="fiche-info-label">Site web</td>
+                        <td class="fiche-info-value">
+                            <a href="https://www.entreprise.fr" target="_blank" class="fiche-link">www.entreprise.fr</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fiche-info-label">Adresse</td>
+                        <td class="fiche-info-value">120 rue du commerce, 75001 Paris, France</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="fiche-col-right">
+            <div class="card fiche-card">
+                <div class="card-header">
+                    <h3 class="fiche-section-title" style="margin:0">Activités récentes</h3>
+                    {% if app.user.id == client.user.id %}
+                    <a href="{{ path("app_activite_ajouter",{'clientId' : client.id}) }}" class="btn-activite">Ajouter une activité</a>
+                    {% endif %}
+                </div>
+                <ul class="activites-list" style="margin-top:1rem">
+                    {% for activite in activites %}
+                    <li class="activite-item">
+                        <div class="activite-avatar"></div>
+                        <div class="activite-info">
+                            <p class="activite-name">{{ activite.titre ?? activite.type }}</p>
+                            {% if activite.description is defined and activite.description %}
+                            <p class="activite-type">{{ activite.description }}</p>
+                            {% endif %}
+                            <span class="activite-date">{{ activite.createdAt|date('d/m/Y') }}</span>
+                            {% if activite.estTerminee is defined and activite.estTerminee %}
+                            <span class="activite-status activite-done">Terminé</span>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% else %}
+                    <li style="font-size:0.875rem;color:#9ca3af;padding:1rem 0">Aucune activité pour ce client.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

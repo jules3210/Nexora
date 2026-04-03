@@ -1,0 +1,20 @@
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon">
+        <img src="/img/nexoraLogo.png">
+    </div>
+    <span class="logo-text">Nexora</span>
+  </div>
+  <nav class="header-nav">
+    <a href="{{ path('app_home') }}" class="nav-link {{ app.request.attributes.get('_route') == 'app_home' ? 'active' : '' }}">Tableau de bord</a>
+    <a href="{{ path('app_client') }}" class="nav-link {{ app.request.attributes.get('_route') == 'app_client' ? 'active' : '' }}">Clients</a>
+    <a href="{{ path('app_prospects') }}" class="nav-link {{ app.request.attributes.get('_route') == 'app_prospects' ? 'active' : '' }}">Prospects</a>
+    <a href="#" class="nav-link">Analyses</a>
+  </nav>
+  <div class="header-user">
+    <div class="fiche-avatar" style="width: 36px; height: 36px; font-size: 0.85rem;">
+    {{ app.user.firstname|first|upper }}{% if app.user.lastname %}{{ app.user.lastname|first|upper }}{% endif %}
+</div>
+    <span class="user-label">{{ app.user.firstname }}</span> 
+  </div>
+</header>

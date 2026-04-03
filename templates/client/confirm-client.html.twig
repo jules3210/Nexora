@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <style>
+        .confirm-wrapper {
+            min-height: 100vh; background: #f5f5f5;
+            display: flex; align-items: center; justify-content: center; padding: 2rem 1rem;
+        }
+        .confirm-card {
+            background: #fff; border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,.10); width: 100%; max-width: 460px; overflow: hidden;
+        }
+        .confirm-header {
+            background: linear-gradient(135deg, #7e6bce, #a78bfa);
+            padding: 28px 36px; text-align: center; color: #fff;
+        }
+        .confirm-header .icon { font-size: 2.4rem; display: block; margin-bottom: .5rem; }
+        .confirm-header h2 { margin: 0 0 .3rem; font-size: 1.25rem; font-weight: 700; }
+        .confirm-header p  { margin: 0; font-size: .85rem; opacity: .85; }
+        .confirm-body { padding: 28px 36px; }
+        .recap-table { width: 100%; border-collapse: collapse; margin-bottom: 1.75rem; }
+        .recap-table tr { border-bottom: 1px solid #f1f5f9; }
+        .recap-table tr:last-child { border-bottom: none; }
+        .recap-table td { padding: .65rem .25rem; font-size: .9rem; }
+        .recap-table .label {
+            color: #94a3b8; font-weight: 600; width: 45%;
+            text-transform: uppercase; font-size: .75rem; letter-spacing: .04em;
+        }
+        .recap-table .value { color: #1e293b; font-weight: 600; text-align: right; }
+        .badge-actif   { background: #dcfce7; color: #16a34a; padding: .2rem .6rem; border-radius: 99px; font-size: .8rem; }
+        .badge-inactif { background: #fee2e2; color: #dc2626; padding: .2rem .6rem; border-radius: 99px; font-size: .8rem; }
+        .value-muted   { color: #94a3b8; font-style: italic; font-weight: 400; }
+        .btn-row { display: flex; gap: .75rem; }
+        .btn-back {
+            flex: 1; background: transparent; border: 1.5px solid #cbd5e1; color: #64748b;
+            border-radius: 9px; height: 46px; font-size: .9rem; font-weight: 600;
+            cursor: pointer; transition: all .2s;
+        }
+        .btn-back:hover { background: #f1f5f9; border-color: #94a3b8; color: #1e293b; }
+        .btn-validate {
+            flex: 1; background: #7e6bce; color: #fff; border: none;
+            border-radius: 9px; height: 46px; font-size: .9rem; font-weight: 600;
+            cursor: pointer; transition: background .2s;
+        }
+        .btn-validate:hover { background: #6a5acb; }
+    </style>
+
+    <div class="confirm-wrapper">
+        <div class="confirm-card">
+            <div class="confirm-header">
+                <span class="icon">🧑‍💼</span>
+                <h2>Êtes-vous sûr de vouloir créer ce compte ?</h2>
+                <p>Le client sera ajouté et vous serez redirigé vers le dashboard.</p>
+            </div>
+            <div class="confirm-body">
+                <table class="recap-table">
+                    <tr>
+                        <td class="label">Nom</td>
+                        <td class="value">{{ pending.lastname }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Prénom</td>
+                        <td class="value">{{ pending.firstname }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Email</td>
+                        <td class="value">{{ pending.email }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Téléphone</td>
+                        <td class="value">
+                            {% if pending.phone %}
+                                {{ pending.phone }}
+                            {% else %}
+                                <span class="value-muted">Non renseigné</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label">Entreprise</td>
+                        <td class="value">{{ pending.company }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Statut</td>
+                        <td class="value">
+                            {% if pending.isActif %}
+                                <span class="badge-actif">Actif</span>
+                            {% else %}
+                                <span class="badge-inactif">Inactif</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+
+                <form method="post" action="{{ path('app_client_confirm') }}">
+                    <div class="btn-row">
+                        <button type="submit" name="action" value="cancel" class="btn-back">
+                            ← Retour
+                        </button>
+                        <button type="submit" name="action" value="validate" class="btn-validate">
+                            ✓ Valider
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

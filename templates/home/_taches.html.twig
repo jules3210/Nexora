@@ -1,0 +1,10 @@
+{% if taches is empty %}
+    <p>Aucune tâche pour le moment</p>
+{% else %}
+    {% for tache in taches %}
+        <div>
+            <input type="checkbox" class="tache-checkbox" data-id="{{ tache.id }}" {% if tache.estFaite %}checked{% endif %}>
+            {{ tache.titre }}
+        </div>
+    {% endfor %}
+{% endif %}

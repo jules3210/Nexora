@@ -1,0 +1,117 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <style>
+        .form-control {
+            background-color: #b7e4c7 !important;
+            border: none;
+            height: 45px;
+            border-radius: 8px;
+        }
+        .form-control:focus {
+            background-color: #a3d9b1 !important;
+            box-shadow: 0 0 0 3px rgba(126,107,206,.2);
+            outline: none;
+        }
+        .form-control.is-invalid {
+            border: 1.5px solid #dc3545 !important;
+        }
+        .btn-create {
+            background: #7e6bce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            height: 45px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background .2s;
+            width: 100%;
+        }
+        .btn-create:hover { background: #6a5acb; color: white; }
+        .invalid-feedback { font-size: .8rem; }
+    </style>
+
+    <div class="container d-flex justify-content-center align-items-center"
+         style="min-height: 100vh; background: #f5f5f5;">
+        <div class="card p-4 shadow" style="width: 420px; border-radius: 15px;">
+
+            <h4 class="text-center mb-4">Création d'un compte client</h4>
+
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label }} py-2 mb-3" style="font-size:.85rem;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+
+            <div class="mb-3">
+                {{ form_widget(form.lastname, {attr: {
+                    class: 'form-control' ~ (form.lastname.vars.errors|length ? ' is-invalid'),
+                    placeholder: 'Nom'
+                }}) }}
+                {% if form.lastname.vars.errors|length %}
+                    <div class="invalid-feedback d-block">
+                        {% for e in form.lastname.vars.errors %}{{ e.message }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                {{ form_widget(form.firstname, {attr: {
+                    class: 'form-control' ~ (form.firstname.vars.errors|length ? ' is-invalid'),
+                    placeholder: 'Prénom'
+                }}) }}
+                {% if form.firstname.vars.errors|length %}
+                    <div class="invalid-feedback d-block">
+                        {% for e in form.firstname.vars.errors %}{{ e.message }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                {{ form_widget(form.email, {attr: {
+                    class: 'form-control' ~ (form.email.vars.errors|length ? ' is-invalid'),
+                    placeholder: 'Adresse Mail'
+                }}) }}
+                {% if form.email.vars.errors|length %}
+                    <div class="invalid-feedback d-block">
+                        {% for e in form.email.vars.errors %}{{ e.message }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                {{ form_widget(form.phoneNumber, {attr: {
+                    class: 'form-control',
+                    placeholder: 'Téléphone (optionnel)'
+                }}) }}
+            </div>
+
+            <div class="mb-3">
+                {{ form_widget(form.entreprise, {attr: {
+                    class: 'form-control' ~ (form.entreprise.vars.errors|length ? ' is-invalid'),
+                    placeholder: 'Entreprise'
+                }}) }}
+                {% if form.entreprise.vars.errors|length %}
+                    <div class="invalid-feedback d-block">
+                        {% for e in form.entreprise.vars.errors %}{{ e.message }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-4 form-check">
+                {{ form_widget(form.isActif, {attr: {class: 'form-check-input'}}) }}
+                {{ form_label(form.isActif, null, {label_attr: {class: 'form-check-label'}}) }}
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-create">Créer le compte</button>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

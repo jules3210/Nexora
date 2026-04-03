@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+{% block header %}
+{% endblock %}
+{% block sidebar %}
+{% endblock %}
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <!-- GAUCHE -->
+        <div class="login-left">
+            <h1>Bienvenue sur <span>Nexora</span></h1>
+            <p>Connectez vous a votre CRM</p>
+            <div class="login-image-container">
+                <img src="/img/loginimage.png" alt="Illustration">
+            </div>
+        </div>
+
+        <!-- DROITE -->
+        <div class="login-right">
+            <h2>Connexion</h2>
+            {% if error %}
+                <div class="alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+            <form method="post">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <input type="email" placeholder="Adresse Mail" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
+                <input type="password" placeholder="Mot de passe" name="_password" id="password" autocomplete="current-password" required>
+                <button type="submit">Se connecter</button>
+                <a href="#" class="forgot">Mot de passe oublié ?</a>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

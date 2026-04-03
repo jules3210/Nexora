@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<div class="dashboard">
+
+    {# ── Header ── #}
+    <div class="dashboard-header">
+        <div>
+            <h1 class="dashboard-title">Bienvenue {{ app.user.firstname }}</h1>
+            <p class="dashboard-subtitle">Voici un résumé de vos activités récentes</p>
+        </div>
+        <a href="{{ path("app_employee_new") }}" class="btn-add-prospect">Ajouter un employer</a>
+    </div>
+
+    {# ── KPIs ── #}
+    <div class="kpi-row">
+        <div class="kpi-card kpi-clients">
+            <p class="kpi-label">Clients</p>
+            <p class="kpi-value">{{ clients_number }}</p>
+        </div>
+        <div class="kpi-card kpi-prospects">
+            <p class="kpi-label">Prospects</p>
+            <p class="kpi-value">{{ clients_prospect }}</p>
+        </div>
+        <div class="kpi-card kpi-ventes">
+            <p class="kpi-label">Ventes</p>
+            <p class="kpi-value">{{ total }} €</p>
+        </div>
+    </div>
+
+    {# ── Grille principale ── #}
+    <div class="dashboard-grid">
+
+        {# Graphique ventes #}
+        <div class="card chart-card chart-large">
+            <div class="card-header">
+                <h3 class="card-title">Performance des ventes</h3>
+            </div>
+            <div class="chart-wrapper">
+                {{ render_chart(sellingChart) }}
+            </div>
+        </div>
+
+        {# Activités récentes #}
+        <div class="card activites-card">
+            <div class="card-header">
+                <h3 class="card-title">Activités récentes</h3>
+            </div>
+            <ul class="activites-list">
+                {% for activite in activites %}
+                <li class="activite-item">
+                    <div class="activite-avatar"></div>
+                    <div class="activite-info">
+                        <p class="activite-name">{{ activite.client.firstname }} {{ activite.client.lastname }}</p>
+                        <p class="activite-type">{{ activite.type }}</p>
+                        <span class="activite-date">{{ activite.createdAt | date('d/m/Y') }}</span>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {# Graphique stock #}
+        <div class="card chart-card">
+            <div class="card-header">
+                <h3 class="card-title">Évolution du stock</h3>
+            </div>
+            <div class="chart-wrapper">
+                {{ render_chart(stockChart) }}
+            </div>
+        </div>
+
+        {# Graphique panier moyen #}
+        <div class="card chart-card">
+            <div class="card-header">
+                <h3 class="card-title">Panier moyen</h3>
+            </div>
+            <div class="chart-wrapper">
+                {{ render_chart(panenierMoignienChart) }}
+            </div>
+        </div>
+
+        {# Tâches #}
+        <div class="card taches-card">
+            <div class="card-header">
+                <h3 class="card-title">Tâches à faire</h3>
+                <div class="taches-nav">
+                    <button id="btn-prev" class="tache-btn" data-date="{{ prevDate }}">←</button>
+                    <span id="date-label" class="tache-date">{{ dateTache | date('d/m/Y') }}</span>
+                    <button id="btn-next" class="tache-btn" data-date="{{ nextDate }}">→</button>
+                </div>
+            </div>
+            <div id="taches-container">
+                {% include 'home/_taches.html.twig' %}
+            </div>
+        </div>
+
+        {# Prospects récents #}
+        <div class="card prospects-card">
+            <div class="card-header">
+                <h3 class="card-title">Prospects récents</h3>
+            </div>
+            <ul class="prospects-list">
+                {% for prospect in recentProspects %}
+                <li class="prospect-item">
+                    <div class="prospect-avatar"></div>
+                    <div class="prospect-info">
+                        <p class="prospect-name">{{ prospect.firstname }} {{ prospect.lastname }}</p>
+                        <p class="prospect-email">{{ prospect.email }}</p>
+                    </div>
+                    <span class="prospect-badge">Intéressé</span>
+                </li>
+                {% else %}
+                <li class="prospects-empty">Aucun prospect récent.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
