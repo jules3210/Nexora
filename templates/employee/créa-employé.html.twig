@@ -1,0 +1,162 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <style>
+        .btn-create {
+            background: #7e6bce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            height: 45px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background .2s;
+            width: 100%;
+        }
+        .btn-create:hover {
+            background: #6a5acb;
+            color: white;
+        }
+        .btn-generate {
+            background: transparent;
+            border: 1.5px solid #7e6bce;
+            color: #7e6bce;
+            border-radius: 8px;
+            height: 38px;
+            font-size: .85rem;
+            font-weight: 500;
+            padding: 0 .9rem;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+        .btn-generate:hover {
+            background: #7e6bce;
+            color: white;
+        }
+        .password-preview {
+            background: #f3f0ff;
+            border: 1.5px dashed #b3a8e8;
+            border-radius: 8px;
+            padding: .55rem .9rem;
+            font-family: monospace;
+            font-size: .95rem;
+            color: #3d2e9c;
+            letter-spacing: .05em;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .invalid-feedback { font-size: .8rem; }
+    </style>
+
+    <div class="container d-flex justify-content-center align-items-center"
+         style="min-height: 100vh; background: #f5f5f5;">
+        <div class="card p-4 shadow" style="width: 420px; border-radius: 15px;">
+
+            <h4 class="text-center mb-4">Création d'un compte employé</h4>
+
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label }} py-2 mb-3" style="font-size:.85rem;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+
+            <div class="mb-3">
+                {{ form_widget(form.lastname, {
+                    attr: {
+                        class: 'form-control' ~ (form.lastname.vars.errors|length ? ' is-invalid'),
+                        placeholder: 'Nom'
+                    }
+                }) }}
+                {% if form.lastname.vars.errors|length %}
+                    <div class="invalid-feedback d-block">
+                        {% for e in form.lastname.vars.errors %}{{ e.message }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                {{ form_widget(form.firstname, {
+                    attr: {
+                        class: 'form-control' ~ (form.firstname.vars.errors|length ? ' is-invalid'),
+                        placeholder: 'Prénom'
+                    }
+                }) }}
+                {% if form.firstname.vars.errors|length %}
+                    <div class="invalid-feedback d-block">
+                        {% for e in form.firstname.vars.errors %}{{ e.message }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                {{ form_widget(form.email, {
+                    attr: {
+                        class: 'form-control' ~ (form.email.vars.errors|length ? ' is-invalid'),
+                        placeholder: 'Adresse Mail'
+                    }
+                }) }}
+                {% if form.email.vars.errors|length %}
+                    <div class="invalid-feedback d-block">
+                        {% for e in form.email.vars.errors %}{{ e.message }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold mb-2" style="font-size:.85rem; color:#555;">
+                    Mot de passe temporaire
+                </label>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="password-preview" id="pwd-preview">
+                        Cliquez sur "Générer" →
+                    </span>
+                    <button type="button" class="btn-generate" onclick="previewPassword()">
+                         Générer
+                    </button>
+                </div>
+                <div style="font-size:.75rem; color:#888; margin-top:.4rem;">
+                    Un mot de passe sécurisé sera généré automatiquement à la validation.
+                </div>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-create">
+                    Créer le compte
+                </button>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+    <script>
+        function previewPassword(len = 12) {
+            const upper   = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+            const lower   = 'abcdefghjkmnpqrstuvwxyz';
+            const digits  = '23456789';
+            const special = '!@#$%&*-_=+?';
+            const all     = upper + lower + digits + special;
+
+            let chars = [
+                upper  [Math.floor(Math.random() * upper.length)],
+                lower  [Math.floor(Math.random() * lower.length)],
+                digits [Math.floor(Math.random() * digits.length)],
+                special[Math.floor(Math.random() * special.length)],
+            ];
+            for (let i = 4; i < len; i++) {
+                chars.push(all[Math.floor(Math.random() * all.length)]);
+            }
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+            document.getElementById('pwd-preview').textContent = chars.join('');
+        }
+    </script>
+{% endblock %}

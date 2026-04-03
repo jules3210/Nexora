@@ -1,0 +1,128 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des clients{% endblock %}
+
+{% block body %}
+
+<div class="main-content">
+    <div class="clients-header">
+        <div>
+            <h1 class="clients-title">Liste des clients</h1>
+            <p class="clients-subtitle">Gérez vos clients et suivez leurs statuts.</p>
+        </div>
+        <a href="{{ path("app_client_new") }}" class="btn-add-client">Ajouter un client</a>
+    </div>
+
+    <form method="GET" action="{{ path('app_client') }}" class="clients-filters" id="filterForm">
+        <input type="hidden" name="entreprise" id="entrepriseHidden" value="{{ filters.entreprise }}">
+
+        <div class="filter-group">
+            <input
+                type="text"
+                name="search"
+                value="{{ filters.search }}"
+                placeholder="Rechercher par nom, email…"
+                class="filter-search"
+            >
+        </div>
+
+        <div class="filter-group">
+            <select name="etat" class="filter-select">
+                <option value="">Tous les états</option>
+                {% for etat in etats %}
+                    <option value="{{ etat }}" {% if filters.etat == etat %}selected{% endif %}>
+                        {{ etat|capitalize }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group dropdown-wrapper" id="entrepriseDropdown">
+            <button type="button"
+                    class="btn-dropdown {% if filters.entreprise %}active{% endif %}"
+                    id="entrepriseBtn"
+                    onclick="toggleDropdown()">
+                {% if filters.entreprise %}
+                    {{ filters.entreprise }}
+                {% else %}
+                    Entreprise
+                {% endif %}
+                <span class="arrow">▼</span>
+            </button>
+
+            <div class="dropdown-panel {% if filters.entreprise %}open{% endif %}" id="entreprisePanel">
+                <input
+                    type="text"
+                    class="dropdown-search"
+                    placeholder="Rechercher une entreprise…"
+                    id="entrepriseSearch"
+                    oninput="filterEntreprises(this.value)"
+                >
+                <div class="dropdown-list" id="entrepriseList">
+                    <label class="dropdown-item {% if not filters.entreprise %}selected{% endif %}">
+                        <input type="radio" name="_entreprise_radio" value="" onchange="selectEntreprise(this.value)">
+                        Toutes les entreprises
+                    </label>
+                    {% for entreprise in entreprises %}
+                    <label class="dropdown-item {% if filters.entreprise == entreprise %}selected{% endif %}" data-name="{{ entreprise|lower }}">
+                        <input type="radio" name="_entreprise_radio"
+                               value="{{ entreprise }}"
+                               {% if filters.entreprise == entreprise %}checked{% endif %}
+                               onchange="selectEntreprise(this.value)">
+                        {{ entreprise }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-filter">Filtrer</button>
+
+        {% if filters.search or filters.etat or filters.entreprise %}
+            <a href="{{ path('app_client') }}" class="btn-reset">✕ Réinitialiser</a>
+        {% endif %}
+    </form>
+
+    <p class="results-count">{{ clients|length }} client(s) trouvé(s)</p>
+
+    <div class="clients-table-wrapper">
+        <table class="clients-table">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Entreprise</th>
+                    <th>État</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                <tr class="clients-row">
+                    <td class="client-name">
+                        <a href="#" class="client-name-link">{{ client.firstname }} {{ client.lastname }}</a>
+                    </td>
+                    <td class="client-entreprise">{{ client.entreprise }}</td>
+                    <td class="client-etat">
+                        <span class="etat-badge etat-{{ client.etat.etat|lower }}">
+                            {{ client.etat.etat }}
+                        </span>
+                    </td>
+                    <td class="client-email">{{ client.email }}</td>
+                    <td class="client-phone">{{ client.phoneNumber ?? 'N/A' }}</td>
+                    <td class="client-actions">
+                        <a href=" {{ path("client_show",{'id' : client.id}) }}" class="action-link">Voir</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="clients-empty">Aucun client trouvé.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
