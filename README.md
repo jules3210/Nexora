@@ -1,93 +1,134 @@
-# Nexora
+# Nexora — CRM d'entreprise
 
+> Application web de gestion de la relation client développée avec Symfony 7.4. Centralisez vos clients, prospects, commandes, stock et équipes dans un tableau de bord analytique unifié.
 
+---
 
-## Getting started
+## Présentation
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Nexora est un CRM généraliste conçu pour accompagner les équipes commerciales et de gestion au quotidien. Il offre une vue consolidée de l'activité de l'entreprise : pipeline clients, suivi des commandes, gestion du stock, organisation des tâches et communication interne — le tout dans une interface sécurisée et multi-utilisateurs.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## Fonctionnalités
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Dashboard
+- Indicateurs clés : nombre de clients, prospects, chiffre d'affaires total
+- Graphique des ventes et du nombre de commandes sur 7 jours
+- Graphique du panier moyen journalier
+- Graphique des mouvements de stock (entrées / sorties) sur 9 semaines
+- To-do list personnelle par jour et par utilisateur
+- Affichage des derniers prospects ajoutés
+- Historique des 4 dernières activités de l'utilisateur connecté
+
+### Clients & Prospects
+- Liste filtrée par nom, état (client / prospect) et entreprise
+- Création avec étape de confirmation avant enregistrement
+- Édition des informations de contact
+- Historique des activités liées à chaque client
+
+### Gestion des commandes
+- Suivi des commandes par client
+- Détail des lignes de commande
+- Calcul du total par commande et global
+
+### Stock
+- Catalogue produits avec prix, stock actuel et seuil minimum
+- Enregistrement des mouvements (entrées / sorties)
+- Visualisation hebdomadaire des flux de stock
+
+### Équipe & Employés
+- Création de comptes employés avec génération automatique d'un mot de passe sécurisé
+- Envoi automatique des identifiants par e-mail à la création
+- Gestion des rôles et des accès
+
+### Messagerie interne
+- Système de conversations entre utilisateurs
+- Gestion des participants par conversation
+
+### Sécurité
+- Authentification par e-mail / mot de passe (Symfony Security)
+- Gestion des rôles utilisateurs
+- Protection CSRF sur les formulaires (Stimulus)
+- Comptes activables / désactivables
+
+---
+
+## Stack technique
+
+| Catégorie | Technologie |
+|---|---|
+| Framework | Symfony 7.4 |
+| Langage | PHP 8.2 |
+| ORM | Doctrine ORM 3.x + Migrations |
+| Base de données | MySQL |
+| Frontend | Twig, HTML, CSS, JavaScript |
+| Assets | Webpack Encore |
+| Graphiques | Chart.js via UX ChartJS |
+| JS interactif | Stimulus (Symfony UX) |
+| Mailing | Symfony Mailer |
+| Outils dev | Web Profiler, Maker Bundle |
+
+---
+
+## Structure du projet
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/Jules76/nexora.git
-git branch -M main
-git push -uf origin main
+nexora/
+├── assets/              # JS/CSS sources (Webpack Encore)
+├── config/              # Configuration Symfony (routes, sécurité, packages)
+├── migrations/          # Migrations Doctrine
+├── public/              # Point d'entrée web + assets compilés
+├── src/
+│   ├── Controller/      # Contrôleurs (Home, Client, Employee, Incident…)
+│   ├── Entity/          # Entités Doctrine (User, Client, Commande, Produit…)
+│   ├── Form/            # Formulaires Symfony
+│   └── Repository/      # Requêtes base de données
+└── templates/           # Vues Twig
 ```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/Jules76/nexora/-/settings/integrations)
+## Prérequis
 
-## Collaborate with your team
+- PHP 8.2 ou supérieur
+- Composer
+- Node.js + npm
+- MySQL
+- Symfony CLI (recommandé)
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```bash
+# Cloner le dépôt
+git clone https://github.com/votre-utilisateur/nexora.git
+cd nexora
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+# Installer les dépendances PHP
+composer install
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+# Installer les dépendances JS
+npm install
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+# Configurer l'environnement
+cp .env .env.local
+# Éditer .env.local avec vos identifiants de base de données et SMTP
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+# Créer la base de données et appliquer les migrations
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+# Compiler les assets
+npm run build
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+# Lancer le serveur de développement
+symfony server:start
+```
 
-## License
-For open source projects, say how it is licensed.
+---
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Équipe
+
+Projet développé en équipe dans le cadre d'un projet professionnel.
